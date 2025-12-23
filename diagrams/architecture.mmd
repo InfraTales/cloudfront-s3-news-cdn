@@ -1,0 +1,43 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#ff9900', 'primaryTextColor': '#232f3e', 'primaryBorderColor': '#232f3e', 'lineColor': '#232f3e', 'secondaryColor': '#147eba', 'tertiaryColor': '#fff'}}}%%
+
+graph TB
+    subgraph "Internet"
+        Users[("Global Readers<br/>~10K daily")]
+    end
+
+    subgraph "AWS CloudFront Edge"
+        CF["CloudFront Distribution<br/>━━━━━━━━━━━━━━━━━<br/>• HTTPS + TLS 1.2+<br/>• Caching Optimized<br/>• Compression<br/>• Price Class 100"]
+        OAC["Origin Access Control<br/>━━━━━━━━━━━━━━━━━<br/>• SigV4 Authentication<br/>• Modern Security"]
+    end
+
+    subgraph "AWS S3 + KMS"
+        S3["S3 Content Bucket<br/>━━━━━━━━━━━━━━━━━<br/>• KMS Encryption<br/>• Versioning Enabled<br/>• 30-day Lifecycle<br/>• Public Access Blocked"]
+
+        Logs["S3 Log Bucket<br/>━━━━━━━━━━━━━━━━━<br/>• Access Logs<br/>• 90-day Retention"]
+
+        KMS["KMS Key<br/>━━━━━━━━━━━━━━━━━<br/>• Auto-Rotation<br/>• CloudFront Access"]
+    end
+
+    subgraph "AWS CloudWatch"
+        CW["Dashboard<br/>━━━━━━━━━━━━━━━━━<br/>• Request Metrics<br/>• Error Rate<br/>• Bandwidth"]
+
+        Alarm["High Error Alarm<br/>━━━━━━━━━━━━━━━━━<br/>• Threshold: 5%<br/>• 2 Evaluation Periods"]
+    end
+
+    Users -->|"HTTPS"| CF
+    CF -->|"via OAC"| OAC
+    OAC -->|"SigV4"| S3
+    S3 -.->|"Encrypted with"| KMS
+    CF -->|"Access Logs"| Logs
+    CF -.->|"Metrics"| CW
+    CW --> Alarm
+
+    classDef awsOrange fill:#ff9900,stroke:#232f3e,color:#232f3e
+    classDef awsBlue fill:#147eba,stroke:#232f3e,color:#fff
+    classDef awsGreen fill:#3f8624,stroke:#232f3e,color:#fff
+    classDef users fill:#232f3e,stroke:#ff9900,color:#fff
+
+    class CF,OAC awsOrange
+    class S3,Logs,KMS awsBlue
+    class CW,Alarm awsGreen
+    class Users users

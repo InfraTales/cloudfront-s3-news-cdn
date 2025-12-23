@@ -1,0 +1,52 @@
+%%{init: {'theme': 'base'}}%%
+
+sequenceDiagram
+    participant Editor as Content Editor
+    participant S3 as S3 Bucket
+    participant KMS as KMS Key
+    participant CF as CloudFront
+    participant Edge as Edge POP
+    participant Reader as News Reader
+
+    Note over Editor,Reader: Content Publishing Flow
+
+    Editor->>S3: PUT article.html<br/>(with KMS key ID)
+    S3->>KMS: GenerateDataKey
+    KMS-->>S3: Data encryption key
+    S3->>S3: Encrypt & store
+    S3-->>Editor: 200 OK
+
+    Note over Editor,Reader: Content Delivery Flow (Cache Miss)
+
+    Reader->>Edge: GET /article.html
+    Edge->>CF: Check cache
+    CF->>CF: Cache MISS
+    CF->>S3: Fetch from origin (via OAC)
+    S3->>KMS: Decrypt
+    KMS-->>S3: Decrypted content
+    S3-->>CF: article.html
+    CF-->>Edge: Cache & return
+    Edge-->>Reader: article.html
+
+    Note over Editor,Reader: Content Delivery Flow (Cache Hit)
+
+    Reader->>Edge: GET /article.html
+    Edge->>Edge: Cache HIT
+    Edge-->>Reader: article.html (from cache)
+
+    Note over Editor,Reader: Cache Invalidation Flow
+
+    Editor->>CF: CreateInvalidation<br/>paths: ["/article.html"]
+    CF->>Edge: Purge cache
+    Edge-->>CF: Purged
+    CF-->>Editor: Invalidation ID
+
+    Note over Editor,Reader: Updated Content Delivery
+
+    Reader->>Edge: GET /article.html
+    Edge->>CF: Check cache
+    CF->>CF: Cache MISS (invalidated)
+    CF->>S3: Fetch updated content
+    S3-->>CF: Updated article.html
+    CF-->>Edge: Cache & return
+    Edge-->>Reader: Updated article.html

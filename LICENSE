@@ -1,0 +1,55 @@
+# InfraTales Open Source License v1.0
+
+Copyright (c) 2024 Rahul Ladumor / InfraTales
+
+## Grant of License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+## Attribution Requirements
+
+1. **License Retention**: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+2. **NOTICE File**: The original NOTICE file must be retained and included in any distribution.
+
+3. **Copyright Headers**: All copyright headers in source files must be retained.
+
+4. **Prominent Attribution**: Any derivative work, fork, or substantial use must include prominent attribution stating:
+   "Originally created by Rahul Ladumor / InfraTales
+   https://github.com/InfraTales
+   https://infratales.com"
+
+5. **Derivative Works**: Any derivative work must clearly indicate that it is a derivative and not the original, and must not imply original authorship.
+
+## Commercial Use
+
+Commercial use is permitted provided that:
+1. All attribution requirements above are met
+2. The work is not misrepresented as original work
+3. The original author is credited in any documentation
+
+## Prohibited Actions
+
+The following actions are explicitly prohibited:
+1. Removing or obscuring InfraTales branding from documentation
+2. Claiming original authorship of the Software
+3. Using the Software in a way that obscures the original attribution
+4. Removing copyright notices from source files
+
+## Trademark Notice
+
+"InfraTales" and associated branding are trademarks of Rahul Ladumor. Use of these trademarks is subject to separate agreement.
+
+## Violations
+
+Violation of attribution requirements will result in:
+1. Automatic termination of this license
+2. DMCA takedown requests where applicable
+3. Legal action for trademark infringement
+4. Public disclosure of the violation
+
+Report violations to: legal@infratales.com
+
+## Disclaimer
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
