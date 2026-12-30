@@ -1,6 +1,6 @@
 # CloudFront S3 News CDN
 
-Production-ready AWS CDK infrastructure for a news website content delivery network using CloudFront and S3 with KMS encryption.
+AWS CDK **reference architecture** for a static-content delivery network (framed here as a news site, but it is generic static content — there are no news-specific features such as paywall signed URLs) using CloudFront and S3 with KMS encryption. Review and adapt it before production use; it is not a turnkey production service.
 
 ## What This Is
 
@@ -13,6 +13,17 @@ A complete infrastructure solution for delivering news website content globally 
 This is designed for news websites serving ~10K daily readers with global distribution needs.
 
 ## Architecture
+
+```mermaid
+graph TB
+    Users[Global readers] --> CF[CloudFront distribution<br/>HTTPS TLS 1.2+, compression, Price Class 100]
+    CF -->|Origin Access Control, SigV4| S3[S3 content bucket<br/>KMS-encrypted, versioned, public access blocked]
+    S3 -.-> KMS[KMS key<br/>auto-rotation]
+    CF -.-> Logs[S3 log bucket<br/>90-day retention]
+    CF -.-> CW[CloudWatch dashboard + alarms]
+```
+
+Source diagrams: [`diagrams/architecture.mmd`](diagrams/architecture.mmd) and [`diagrams/data-flow.mmd`](diagrams/data-flow.mmd).
 
 ```
                                     ┌─────────────────────┐
@@ -63,7 +74,9 @@ npm run deploy
 npm test
 ```
 
-## Cost Estimates
+## Cost Estimates (illustrative)
+
+Modelled estimates for illustration, not a measured bill — re-price for your traffic, Regions and current AWS pricing before budgeting.
 
 **Monthly costs for ~10K daily readers (estimated 1M requests/month):**
 
@@ -91,6 +104,14 @@ npm test
 - No WAF integration (add separately for DDoS protection)
 - No multi-region replication (S3 is single region)
 - No real-time log analysis (logs go to S3, not real-time)
+- No paywall/signed-URL support, so "news" here means public static articles/assets
+
+### Failure modes to plan for
+
+- **Stale content:** CloudFront caching means updates are not instant; you need a cache-invalidation step in your publish flow (invalidations also have cost/limits at volume).
+- **Origin failure:** S3 is single-Region in this design, so there is no origin failover — a Regional S3/CloudFront issue takes the site down until it recovers.
+- **KMS dependency:** if the KMS key policy or rotation is misconfigured, CloudFront origin fetches fail even though objects exist in S3; test key-policy changes carefully.
+- **Cache-key mistakes** can serve the wrong variant to readers; keep the cache policy as simple as your content allows.
 
 ### When to Use This
 - News websites with moderate traffic (up to 100K daily users)
@@ -163,4 +184,4 @@ See [LICENSE](LICENSE) for details.
 
 ---
 
-**Originally created by [InfraTales](https://github.com/InfraTales)**
+Built by [Rahul Ladumor](https://rahulladumor.com) · Part of the [InfraTales](https://github.com/InfraTales) collection of AWS reference architectures.
